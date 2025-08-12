@@ -86,8 +86,7 @@
                 []]
 
                (= :uneval (n/tag el))
-               [(conj elements (vary-meta el assoc ::comments comments))
-                []]
+               [elements (conj comments el)]
 
                (and (= :reader-macro (n/tag el))
                     (contains? #{"?" "?@"} (-> el n/children first n/string)))
