@@ -141,3 +141,12 @@ This assumes you have defined a common executor configuration named `clojure`.
 
 An example action is available at [0918nobita/setup-cljstyle](https://github.com/0918nobita/setup-cljstyle)
 for using `cljstyle` in a GitHub workflow.
+
+
+### MegaLinter
+
+[MegaLinter](https://megalinter.io) is a linter aggregator for CI which ships
+with `cljstyle` built in, so you can check your Clojure style without
+installing the binary yourself. See the
+[cljstyle descriptor page](https://megalinter.io/latest/descriptors/clojure_cljstyle/)
+for configuration options.
