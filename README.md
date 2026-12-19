@@ -184,7 +184,9 @@ The `cljstyle` tool comes with a sensible set of default configuration built-in
 and may additionally be configured by using a hierarchy of `.cljstyle` files in
 the source tree. The [configuration settings](doc/configuration.md) include
 toggles for format rules, width constraints, and the
-[indentation rules](doc/indentation.md).
+[indentation rules](doc/indentation.md). To enable
+[vertical alignment](doc/configuration.md#align), add
+`{:rules {:align {:enabled? true}}}` to your `.cljstyle` file.
 
 
 ## Ignoring Forms

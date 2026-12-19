@@ -103,6 +103,50 @@ leading spaces on each line.
   A map of indentation patterns to vectors of rules to apply to the matching
   forms. See the [indentation doc](indentation.md) for details.
 
+### `:align`
+
+To align columns, set `{:rules {:align {:enabled? true}}}`. Cljstyle aligns
+each group of rows after indentation. A blank line starts a new group.
+
+```clojure
+{:a      1
+ :longer 2
+
+ :b  3
+ :cc 4}
+```
+
+Default configuration:
+
+```clojure
+{:rules
+ {:align
+  {:enabled? false
+   :targets #{:maps :bindings :clauses :reader-conditionals}
+   :extra-binding-forms []
+   :extra-clause-forms {}
+   :exclude-forms #{}
+   :indent-comments? true}}}
+```
+
+Use `:targets` to select which forms to align. For example, `#{:maps}` limits
+alignment to maps. The other targets are binding vectors in forms like `let`,
+clauses in forms like `cond` and `case`, and reader conditionals (`#?` and `#?@`).
+
+Form names match exactly, including any namespace qualifier.
+
+* `:extra-binding-forms` adds forms whose first argument is a binding vector,
+  such as `["with-resources" "my.app/with-resources"]`.
+* `:extra-clause-forms` maps each form name to the number of arguments to skip.
+  For example, `{"switcher" 1}` skips `subject` in
+  `(switcher subject test result ...)`. Indentation rules do not affect this count.
+* `:exclude-forms` removes names from both built-in and custom forms.
+
+By default, standalone comments line up with the next form in the same group.
+Set `:indent-comments?` to `false` to disable this step. Inline comments do not
+count as columns.
+
+
 ### `:whitespace`
 
 This rule corrects whitespace between and around forms.
